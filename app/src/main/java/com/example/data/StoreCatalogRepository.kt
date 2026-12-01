@@ -46,7 +46,7 @@ class StoreCatalogRepository {
         about =
           "NICH Employee Attendance 2 by AS Plus Limited enables fast, reliable employee attendance check-in and workforce tracking.",
         downloadUrl =
-          "https://www.mediafire.com/file/dq27ppr8z9wuc8v/NICH_Employee_Attendance_2_1.4.apk/file",
+          "https://drive.google.com/file/d/1G0n9jLUDKH6GQMsNeecDqqH9m47y608v/view?usp=drivesdk",
         addedAtEpochMillis = nov20Latest,
         isPlayStoreApp = false,
         sourceLabel = "Direct APK • v1.4",
@@ -93,7 +93,7 @@ class StoreCatalogRepository {
         about =
           "Rider Profit 1.0 by AS Plus Limited helps delivery riders log daily rides, track expenses, and calculate clear profit margins in real time.",
         downloadUrl =
-          "https://www.mediafire.com/file/klxzx12f9fjvs17/Rider_Profit_1.0.apk/file",
+          "https://drive.google.com/file/d/1LuYkLFurYF4Bsg95KEUB-sf1t8W6auYk/view?usp=drivesdk",
         addedAtEpochMillis = nov20Newest,
         isPlayStoreApp = false,
         sourceLabel = "Direct APK • v1.0",

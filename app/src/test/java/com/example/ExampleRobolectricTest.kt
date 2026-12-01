@@ -53,7 +53,7 @@ class ExampleRobolectricTest {
     assertEquals("500", nich.downloads)
     assertEquals("28 MB", nich.sizeLabel)
     assertEquals(
-      "https://www.mediafire.com/file/dq27ppr8z9wuc8v/NICH_Employee_Attendance_2_1.4.apk/file",
+      "https://drive.google.com/file/d/1G0n9jLUDKH6GQMsNeecDqqH9m47y608v/view?usp=drivesdk",
       nich.downloadUrl,
     )
     assertEquals(4, nich.screenshots.size)
@@ -64,7 +64,7 @@ class ExampleRobolectricTest {
     assertEquals("1M+", riderProfit.downloads)
     assertEquals("23 MB", riderProfit.sizeLabel)
     assertEquals(
-      "https://www.mediafire.com/file/klxzx12f9fjvs17/Rider_Profit_1.0.apk/file",
+      "https://drive.google.com/file/d/1LuYkLFurYF4Bsg95KEUB-sf1t8W6auYk/view?usp=drivesdk",
       riderProfit.downloadUrl,
     )
     assertTrue(riderProfit.screenshots.isNotEmpty() && riderProfit.logoResId != null)
