@@ -30,23 +30,24 @@ class ExampleRobolectricTest {
   }
 
   @Test
-  fun `catalog starts with 68 core and game apps followed by 48 official Google LLC apps`() {
+  fun `catalog starts with 69 core and game apps followed by 48 official Google LLC apps`() {
     val apps = StoreCatalogRepository().getApps()
-    assertEquals(116, apps.size)
-    assertEquals(116, apps.map { it.id }.distinct().size)
+    assertEquals(117, apps.size)
+    assertEquals(117, apps.map { it.id }.distinct().size)
 
-    val expectedFirstEight =
+    val expectedFirstNine =
       listOf(
         "NICH Employee Attendance 2",
         "Rider Profit 1.0",
         "NICH Employee Attendance 3",
         "ZEE 5",
+        "YAARON_KI_LUDO",
         "Exion Hill Racing",
         "Devices Tycoon",
         "GTA: San Andreas - Definitive",
         "Grand Theft Auto: Vice City",
       )
-    assertEquals(expectedFirstEight, apps.take(8).map { it.name })
+    assertEquals(expectedFirstNine, apps.take(9).map { it.name })
 
     val nich = apps[0]
     assertEquals("2.5 ★", nich.rating)
@@ -94,7 +95,21 @@ class ExampleRobolectricTest {
     )
     assertTrue(zee5.screenshots.isNotEmpty() && zee5.logoResId != null)
 
-    val addedFiftyGames = apps.drop(8).take(50)
+    val yaaron = apps[4]
+    assertEquals("YAARON_KI_LUDO", yaaron.name)
+    assertEquals("AS_Plus_Limited", yaaron.developer)
+    assertEquals("v1.0.1.3", yaaron.version)
+    assertEquals("1.9 ★", yaaron.rating)
+    assertEquals("590", yaaron.downloads)
+    assertEquals("32 MB", yaaron.sizeLabel)
+    assertTrue(yaaron.isGame)
+    assertEquals(
+      "https://drive.google.com/file/d/12XkWUGyXPUOezi2H9kPWfIu9wBIw_Srb/view?usp=drivesdk",
+      yaaron.downloadUrl,
+    )
+    assertTrue(yaaron.screenshots.isNotEmpty() && yaaron.logoResId != null)
+
+    val addedFiftyGames = apps.drop(9).take(50)
     assertEquals(50, addedFiftyGames.size)
     assertEquals((67..116).toList(), addedFiftyGames.map { it.id })
     assertTrue(addedFiftyGames.all { it.isGame && it.isPlayStoreApp })
@@ -103,14 +118,14 @@ class ExampleRobolectricTest {
     assertTrue(addedFiftyGames.all { it.name.isNotBlank() && it.developer.isNotBlank() && it.about.isNotBlank() })
 
     val games = apps.filter { it.isGame }
-    assertEquals(54, games.size)
+    assertEquals(55, games.size)
 
-    val playApps = apps.drop(4)
+    val playApps = apps.drop(5)
     assertEquals(112, playApps.size)
     assertTrue(playApps.all { it.downloadUrl.startsWith("https://play.google.com/store/apps/details?id=") })
     assertTrue(playApps.all { it.downloads.isNotEmpty() && (it.sizeLabel.endsWith("MB") || it.sizeLabel.endsWith("GB")) })
 
-    val googleApps = apps.drop(68)
+    val googleApps = apps.drop(69)
     assertEquals(48, googleApps.size)
     assertTrue(googleApps.all { it.developer == "Google LLC" })
     assertTrue(googleApps.all { it.logoResId != null })
@@ -132,7 +147,7 @@ class ExampleRobolectricTest {
     assertFalse(submittedState.isTypingSuggestions)
     assertEquals("WhatsApp", submittedState.submittedQuery)
     assertEquals(listOf("WhatsApp", "WhatsApp Business"), submittedState.matchingApps.map { it.name })
-    assertEquals(114, submittedState.otherApps.size)
+    assertEquals(115, submittedState.otherApps.size)
   }
 
   @Test
@@ -192,7 +207,12 @@ class ExampleRobolectricTest {
     val withinWeek = StoreViewModel(clockMillisProvider = { addedAt + 2L * 24 * 60 * 60 * 1000 })
     assertEquals(68, withinWeek.uiState.value.notifications.size)
 
-    val afterWeek = StoreViewModel(clockMillisProvider = { addedAt + 8L * 24 * 60 * 60 * 1000 })
+    val yaaronAddedAt = StoreCatalogRepository().getApps()[4].addedAtEpochMillis
+    val withinYaaronWeek = StoreViewModel(clockMillisProvider = { yaaronAddedAt + 2L * 24 * 60 * 60 * 1000 })
+    assertEquals(1, withinYaaronWeek.uiState.value.notifications.size)
+    assertEquals("YAARON_KI_LUDO", withinYaaronWeek.uiState.value.notifications.first().app.name)
+
+    val afterWeek = StoreViewModel(clockMillisProvider = { yaaronAddedAt + 8L * 24 * 60 * 60 * 1000 })
     assertEquals(0, afterWeek.uiState.value.notifications.size)
   }
 
@@ -309,7 +329,7 @@ class ExampleRobolectricTest {
   @Test
   fun `apps tab supports All Games Apps category filters and resets to All`() {
     val viewModel = StoreViewModel()
-    assertEquals(116, viewModel.uiState.value.allApps.size)
+    assertEquals(117, viewModel.uiState.value.allApps.size)
     assertTrue(viewModel.uiState.value.recommendedApps.any { it.isGame })
 
     viewModel.onTabSelected(StoreTab.Apps)
@@ -318,7 +338,7 @@ class ExampleRobolectricTest {
     viewModel.onAppsFilterSelected(StoreAppsFilter.Games)
     assertEquals(StoreAppsFilter.Games, viewModel.uiState.value.selectedAppsFilter)
     val gamesOnly = viewModel.uiState.value.allApps.filter { it.isGame }
-    assertEquals(54, gamesOnly.size)
+    assertEquals(55, gamesOnly.size)
 
     viewModel.onAppsFilterSelected(StoreAppsFilter.Apps)
     assertEquals(StoreAppsFilter.Apps, viewModel.uiState.value.selectedAppsFilter)

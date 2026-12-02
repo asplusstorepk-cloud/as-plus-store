@@ -113,6 +113,7 @@ class StoreViewModel(
         "Devices Tycoon",
         "GTA: San Andreas - Definitive",
         "Grand Theft Auto: Vice City",
+        "YAARON_KI_LUDO",
         "ZEE 5",
         "NICH Employee Attendance 3",
         "Rider Profit 1.0",

@@ -23,6 +23,7 @@ class StoreCatalogRepository {
     val nov20Newest = utcMillis(2026, Calendar.NOVEMBER, 20, 19, 47)
     val nov21Newest = utcMillis(2026, Calendar.NOVEMBER, 21, 12, 8)
     val nov22Newest = utcMillis(2026, Calendar.NOVEMBER, 22, 12, 37)
+    val dec01Newest = utcMillis(2026, Calendar.DECEMBER, 1, 15, 22)
     return listOf(
       StoreApp(
         id = 11,
@@ -336,6 +337,98 @@ class StoreCatalogRepository {
                     "129 MB Package",
                     "Direct APK Download",
                     Color(0xFF1A1926),
+                    Color.White,
+                  ),
+                ),
+            ),
+          ),
+      ),
+      StoreApp(
+        id = 117,
+        name = "YAARON_KI_LUDO",
+        developer = "AS_Plus_Limited",
+        category = "Games • Board",
+        tab = StoreTab.Apps,
+        rating = "1.9 ★",
+        downloads = "590",
+        reviews = "590 downloads",
+        ageRating = "3+",
+        sizeLabel = "32 MB",
+        version = "v1.0.1.3",
+        color = Color(0xFF0B57D0),
+        iconText = "YL",
+        logoResId = R.drawable.logo_yaaron_ki_ludo,
+        fillLogoBounds = true,
+        heroTitle = "Play YAARON_KI_LUDO v1.0.1.3",
+        promoTitle = "YAARON_KI_LUDO • AS_PLUS_LIMITED",
+        promoText =
+          "Classic board game fun with Yaaron Ki Ludo v1.0.1.3 by AS_Plus_Limited — roll the dice and play with friends.",
+        about =
+          "YAARON_KI_LUDO by AS_Plus_Limited is a classic Ludo board game built for quick, enjoyable matches with friends and family.",
+        downloadUrl =
+          "https://drive.google.com/file/d/12XkWUGyXPUOezi2H9kPWfIu9wBIw_Srb/view?usp=drivesdk",
+        addedAtEpochMillis = dec01Newest,
+        isPlayStoreApp = false,
+        isGame = true,
+        sourceLabel = "Direct APK • v1.0.1.3",
+        screenshots =
+          listOf(
+            AppScreenshotPreview(
+              header = "YAARON_KI_LUDO",
+              caption = "Board Game Overview",
+              backgroundColor = Color(0xFFF4F8FF),
+              textColor = Color(0xFF0F172A),
+              topBarColor = Color(0xFF0B57D0),
+              topBarTextColor = Color.White,
+              rows =
+                listOf(
+                  ScreenshotRowPreview(
+                    "YAARON_KI_LUDO v1.0.1.3",
+                    "Developed by AS_Plus_Limited",
+                    Color(0xFF0B57D0),
+                    Color.White,
+                  ),
+                  ScreenshotRowPreview(
+                    "Rated 1.9 ★ • 590 Downloads",
+                    "Classic Ludo board gameplay",
+                    Color.White,
+                    Color(0xFF0F172A),
+                    Color(0xFFDBEAFE),
+                  ),
+                  ScreenshotRowPreview(
+                    "Direct APK Ready",
+                    "32 MB lightweight package",
+                    Color(0xFFECFDF5),
+                    Color(0xFF065F46),
+                  ),
+                ),
+            ),
+            AppScreenshotPreview(
+              header = "Game Details",
+              caption = "Version 1.0.1.3 Release",
+              backgroundColor = Color.White,
+              textColor = Color(0xFF0F172A),
+              topBarColor = Color(0xFF0842A0),
+              topBarTextColor = Color.White,
+              rows =
+                listOf(
+                  ScreenshotRowPreview(
+                    "Multiplayer Ludo",
+                    "Roll dice & race tokens with friends",
+                    Color(0xFFEFF6FF),
+                    Color(0xFF1E3A8A),
+                  ),
+                  ScreenshotRowPreview(
+                    "Compact Install",
+                    "Only 32 MB storage required",
+                    Color(0xFFF8FAFC),
+                    Color(0xFF0F172A),
+                    Color(0xFFE2E8F0),
+                  ),
+                  ScreenshotRowPreview(
+                    "32 MB Package",
+                    "Direct APK • v1.0.1.3",
+                    Color(0xFF0B57D0),
                     Color.White,
                   ),
                 ),
